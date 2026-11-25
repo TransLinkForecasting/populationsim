@@ -46,6 +46,11 @@ testpaths = [
 where = ["."]
 include = ["populationsim*"]
 
+[tool.uv]
+# Security: fixed filelock releases (CVE-2026-112906/112913/112914/112940) need Python >= 3.11.
+# Locking only for fixable interpreters keeps requires-python unchanged.
+environments = ["python_full_version >= '3.11'"]
+
 [tool.uv.sources]
 populationsim = { workspace = true }
 
